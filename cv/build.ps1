@@ -3,14 +3,16 @@
 #      .\build.ps1 -Open    -> idem e abre os PDFs
 param([switch]$Open)
 
-$ErrorActionPreference = 'Stop'
+# 'Continue' (e nao 'Stop'): no PowerShell 5.1 o aviso do MiKTeX no stderr viraria erro fatal.
+# O resultado de cada compilacao e checado pelo $LASTEXITCODE.
+$ErrorActionPreference = 'Continue'
 Push-Location $PSScriptRoot
 try {
     if (-not (Test-Path 'private.tex')) { Write-Warning 'private.tex nao encontrado: o PDF sai sem telefone (veja private.example.tex).' }
     foreach ($name in 'cv-pt', 'cv-en') {
         # duas passadas para os links e referencias assentarem
         for ($i = 0; $i -lt 2; $i++) {
-            & pdflatex -interaction=nonstopmode -halt-on-error "$name.tex" | Out-Null
+            & pdflatex -interaction=nonstopmode -halt-on-error "$name.tex" 2>&1 | Out-Null
             if ($LASTEXITCODE -ne 0) { throw "pdflatex falhou em $name.tex (veja $name.log)" }
         }
         $pages = (Select-String -Path "$name.log" -Pattern 'Output written on .*\((\d+) page').Matches[0].Groups[1].Value
