@@ -1,6 +1,6 @@
-# briel0.github.io
+# portfolio
 
-Portfólio e currículo num repo só. O site é estático e fica em `docs/`, servido pelo GitHub Pages (branch `main`, pasta `/docs`).
+Portfólio e currículo num repo só. O site é estático e fica em `docs/`, servido pelo GitHub Pages (branch `main`, pasta `/docs`) em https://briel0.github.io/portfolio/.
 O CV é LaTeX e fica em `cv/`. O CI compila os PDFs e commita em `docs/`.
 
 ## Layout
@@ -23,7 +23,7 @@ docs/      index.html (PT) · en/index.html (EN) · style.css · media/ · cv-pt
 - **Visual da família Dojo** (substituiu o primeiro teste, que seguia o CV com Palatino e azul): tema só escuro, Big Shoulders Display (títulos) + Martian Mono (texto), cantos retos, etiquetas com corte diagonal e âmbar como destaque, com vermelho, azul e verde nas bordas dos cards. Pesquisa: em portfólio de engenharia, contenção passa competência e a personalidade vem de 1–2 elementos fortes (tipografia e cor), não de efeitos. A abertura tem nome, uma linha específica, o selo "aberto a estágio e efetivação" e, ao lado, a lista **Resultados** (11º Regional SP, Final Nacional, 10º de 50 na RoboCore, 50+ alunos) como prova logo de cara. **Tamanhos contidos** (o usuário achou a primeira versão da família Dojo com cara infantil por causa da disposição e do tamanho, não das cores e fontes): nome em ~50px, títulos de painel pequenos, resultados em lista e não em números gigantes, 4 cards numa linha, sem setinhas nos links. Todas as cores e fontes são variáveis em `:root` no `style.css`. O CV em PDF continua com o visual LaTeX clássico.
 - **Seções de projetos**: *Construído* (visuais, card com imagem): dojo, planner, ufabc-flux, fog-gamejam-maio. *Sistemas* (texto/diagrama): alice, treinos, sumo-sdk, programação competitiva. TT_Vampeta e ttsumo-sensor-ir ficaram de fora por enquanto.
 - **BTG Pactual**: estágio de ago a nov 2026, já encerrado. No CV aparece como cargo com o período e verbos no passado (nunca "ex-estagiário"); no site, só no resumo, no passado.
-- `ufabc-flux` é um project page em `/ufabc-flux/`. Não criar pasta com esse nome em `docs/`.
+- **Nome do repo**: `portfolio` (era `briel0.github.io`, renomeado em 28/11/2026 por ser pouco descritivo). Custo aceito: o site saiu da raiz e foi para `/portfolio/`. Se vier domínio próprio, aponta para este repo.
 
 ## Backlog
 
