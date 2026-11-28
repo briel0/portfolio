@@ -1,0 +1,11 @@
+# dados pessoais que nao vao para o repo publico
+cv/private.tex
+
+# artefatos do LaTeX
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.fls
+cv/*.fdb_latexmk
+cv/*.synctex.gz
+cv/*.pdf

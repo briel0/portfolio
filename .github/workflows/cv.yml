@@ -1,0 +1,56 @@
+name: cv
+
+# Compila os dois CVs, garante 1 pagina cada e commita os PDFs em docs/ quando mudam.
+# O CI nao tem cv/private.tex, entao o PDF publico sai sem telefone.
+on:
+  push:
+    branches: [main]
+    paths: ["cv/**", ".github/workflows/cv.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Datas do PDF fixadas no ultimo commit de cv/: mesma fonte -> mesmos bytes,
+      # assim o passo de commit nao gera commit quando nada mudou de verdade.
+      - name: Data reproduzivel
+        run: |
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct -- cv)" >> "$GITHUB_ENV"
+          echo "FORCE_SOURCE_DATE=1" >> "$GITHUB_ENV"
+
+      - uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: cv
+          root_file: |
+            cv-pt.tex
+            cv-en.tex
+
+      - name: Verifica 1 pagina
+        run: |
+          for f in cv-pt cv-en; do
+            line=$(grep -o "Output written on $f.pdf ([0-9]* page" cv/$f.log)
+            echo "$line"
+            echo "$line" | grep -q "(1 page" || { echo "::error::$f.pdf passou de 1 pagina"; exit 1; }
+          done
+
+      - name: Commita os PDFs
+        run: |
+          cp cv/cv-pt.pdf cv/cv-en.pdf docs/
+          git add docs/cv-pt.pdf docs/cv-en.pdf
+          if git diff --cached --quiet; then echo "PDFs sem mudanca"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build: cv pdfs [skip ci]"
+          git push

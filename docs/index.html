@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Abreu</title>
+  <meta name="description" content="Gabriel Abreu: Ciência da Computação na UFABC, estagiário de software no BTG Pactual, competidor ICPC.">
+  <link rel="alternate" hreflang="pt-BR" href="https://briel0.github.io/">
+  <link rel="alternate" hreflang="en" href="https://briel0.github.io/en/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <nav class="lang" aria-label="Idioma"><span>PT</span>|<a href="en/" hreflang="en" lang="en">EN</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:0">
+      <h1>Gabriel Abreu</h1>
+      <p class="tagline">Ciência da Computação na UFABC · Estagiário de Software no BTG Pactual · Competidor ICPC</p>
+      <p class="intro">
+        Comecei pela programação competitiva e continuo nela: 11º lugar na Regional SP da Maratona de
+        Programação e classificado para a Final Nacional de 2026. Hoje desenvolvo um agente de IA no BTG,
+        escrevo firmware de robôs na Tamandutech e construo as ferramentas que uso no meu dia a dia.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="cv-pt.pdf">Currículo (PT)</a>
+        <a class="btn" href="cv-en.pdf" hreflang="en">CV (English)</a>
+      </div>
+      <ul class="links">
+        <li><a href="mailto:ga611837@gmail.com">E-mail</a></li>
+        <li><a href="https://github.com/briel0">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/gabriel-abreu-b1bb071a5/">LinkedIn</a></li>
+        <li><a href="https://codeforces.com/profile/sensei_briel">Codeforces</a></li>
+      </ul>
+    </section>
+
+    <section id="construido">
+      <h2>Construído</h2>
+      <p class="lede">Coisas para ver e usar.</p>
+      <div class="gallery">
+        <article class="card">
+          <div class="media"><span class="soon">imagem em breve</span></div>
+          <div class="body">
+            <h3>Dojo</h3>
+            <p>Painel pessoal com um quadro de frequência no estilo do GitHub. A cor de cada dia mostra a combinação de atividades: codar e treinar.</p>
+            <span class="stack">Python · JavaScript · HTML/CSS</span>
+            <div class="more"><a href="https://github.com/briel0/dojo">Código</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="soon">imagem em breve</span></div>
+          <div class="body">
+            <h3>Planner</h3>
+            <p>Planejador com abas por categoria e quadros aninhados de cartões em canvas livre, com uma API aberta por trás.</p>
+            <span class="stack">C# · TypeScript · SCSS</span>
+            <div class="more"><a href="https://github.com/briel0/planner">Código</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><span class="soon">imagem em breve</span></div>
+          <div class="body">
+            <h3>UFABC Flux</h3>
+            <p>Visualizador interativo das matrizes curriculares da UFABC, para planejar o curso enxergando os pré-requisitos.</p>
+            <span class="stack">TypeScript · C++</span>
+            <div class="more"><a href="https://briel0.github.io/ufabc-flux/">Abrir</a><a href="https://github.com/briel0/ufabc-flux">Código</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><img src="media/fog-gamejam.gif" alt="Personagem de chapéu pulando entre vigas de aço e arremessando o chapéu num inimigo" loading="lazy" width="640" height="360"></div>
+          <div class="body">
+            <h3>FoG Game Jam</h3>
+            <p>Plataforma 2D feito em poucos dias numa game jam: pendurar em vigas, arremessar o chapéu e buscá-lo de volta. Inimigos com máquina de estados.</p>
+            <span class="stack">Godot 4 · GDScript</span>
+            <div class="more"><a href="https://github.com/briel0/fog-gamejam-maio">Código</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sistemas">
+      <h2>Sistemas</h2>
+      <p class="lede">O que roda por trás.</p>
+      <div class="systems">
+        <article class="system">
+          <h3>ALICE</h3>
+          <p>
+            Assistente pessoal no Telegram, rodando numa VPS. Guarda tarefas e memórias em Markdown local e expõe
+            as mesmas ferramentas por um servidor MCP, então outros agentes também conseguem usá-la. É o centro
+            de um pequeno ecossistema: o <a href="#treinos">Treinos</a> e o Planner são APIs próprias que ela consulta, e
+            o <a href="https://github.com/briel0/dojo">Dojo</a> mostra tudo isso num painel.
+          </p>
+          <figure class="diagram" aria-label="Diagrama: Telegram e clientes MCP falam com a ALICE, que usa Planner, Treinos e Codeforces">
+            <svg viewBox="0 0 640 250" role="img">
+              <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+              <rect class="box" x="10" y="40" width="150" height="54" rx="6"/>
+              <text class="lbl" x="85" y="65">Telegram</text><text class="sub" x="85" y="83">conversa</text>
+              <rect class="box" x="10" y="156" width="150" height="54" rx="6"/>
+              <text class="lbl" x="85" y="181">Agentes</text><text class="sub" x="85" y="199">via MCP</text>
+              <rect class="box core" x="245" y="88" width="150" height="74" rx="6"/>
+              <text class="lbl" x="320" y="120">ALICE</text><text class="sub" x="320" y="140">LLM + ferramentas</text>
+              <rect class="box" x="480" y="10" width="150" height="54" rx="6"/>
+              <text class="lbl" x="555" y="35">Planner</text><text class="sub" x="555" y="53">cartões</text>
+              <rect class="box" x="480" y="98" width="150" height="54" rx="6"/>
+              <text class="lbl" x="555" y="123">Treinos</text><text class="sub" x="555" y="141">API REST</text>
+              <rect class="box" x="480" y="186" width="150" height="54" rx="6"/>
+              <text class="lbl" x="555" y="211">Codeforces</text><text class="sub" x="555" y="229">treino de ICPC</text>
+              <path class="edge" d="M160,67 C205,67 205,112 243,112"/>
+              <path class="edge" d="M160,183 C205,183 205,138 243,138"/>
+              <path class="edge" d="M395,110 C440,110 440,37 478,37"/>
+              <path class="edge" d="M395,125 L478,125"/>
+              <path class="edge" d="M395,140 C440,140 440,213 478,213"/>
+            </svg>
+          </figure>
+          <span class="stack">Python · TypeScript · MCP · Telegram Bot API</span>
+          <div class="more"><a href="https://github.com/briel0/alice">Código</a></div>
+        </article>
+
+        <article class="system" id="treinos">
+          <h3>Treinos</h3>
+          <p>API para registrar treinos (séries, repetições, cardio e peso corporal), em produção na mesma VPS. A ALICE registra por conversa e o Dojo lê para o painel.</p>
+          <span class="stack">C# · ASP.NET</span>
+          <div class="more"><a href="https://github.com/briel0/treinos">Código</a></div>
+        </article>
+
+        <article class="system">
+          <h3>SUMO-SDK</h3>
+          <p>Framework modular para robôs de mini sumô com ESP32, feito na Tamandutech. Máquinas de estados não bloqueantes sobre FreeRTOS e perfis de hardware, para que um único código compile para vários robôs.</p>
+          <span class="stack">C++ · ESP32 · FreeRTOS</span>
+          <div class="more"><a href="https://github.com/briel0/sumo-sdk">Código</a></div>
+        </article>
+
+        <article class="system">
+          <h3>Programação Competitiva</h3>
+          <p>Competidor pela UFABC desde 2022: 11º lugar na Regional SP da Maratona de Programação e classificado para a Final Nacional de 2026. Também sou instrutor no GRUB, onde já ensinei mais de 50 calouros. O <code>cp-utilities</code> reúne a biblioteca e o ambiente que uso nas provas.</p>
+          <span class="stack">C++ · Vim</span>
+          <div class="more"><a href="https://codeforces.com/profile/sensei_briel">Codeforces</a><a href="https://github.com/briel0/cp-utilities">cp-utilities</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Gabriel Abreu · <a href="https://github.com/briel0/briel0.github.io">código do site</a></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+% Linha de contato compartilhada pelos dois CVs.
+% O telefone so aparece se private.tex existir (fora do git, ver private.example.tex),
+% entao o PDF gerado pelo CI e publicado no site sai sem ele.
+\IfFileExists{private.tex}{\input{private}}{}
+
+\noindent\href{mailto:ga611837@gmail.com}{ga611837@gmail.com}\bull
+\ifdefined\cvphone \cvphone\bull \fi
+\href{https://github.com/briel0}{github.com/briel0}\bull
+\href{https://www.linkedin.com/in/gabriel-abreu-b1bb071a5/}{linkedin.com/in/gabriel-abreu}\bull
+\href{https://codeforces.com/profile/sensei_briel}{codeforces.com/profile/sensei\_briel}
